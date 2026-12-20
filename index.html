@@ -213,7 +213,7 @@ header .logo{width:52px;height:52px;border-radius:16px;border:2.5px solid var(--
 <div id="upd" style="position:fixed;inset:0;z-index:999;background:#ff5b3a;display:grid;place-items:center;color:#fff;font:700 21px Fredoka,Nunito,system-ui,sans-serif;text-align:center"><div><img src="icon-192.png" width="104" height="104" alt="" style="border-radius:26px;border:3px solid #2b1b3d;box-shadow:0 5px 0 #2b1b3d;display:block;margin:0 auto 18px"><span id="updT">Recherche de mise à jour…</span></div></div>
 <script>
 (function(){
-  var V='d72d98aafe',el=document.getElementById('upd');
+  var V='e9b41c7251',el=document.getElementById('upd');
   function done(){if(el){el.remove();el=null}}
   function check(){
     var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){ac&&ac.abort()},5000);
@@ -662,12 +662,54 @@ function fmtG(k,g){
 const fmtI=it=>it.k?fmtG(it.k,it.g):Math.round(it.g)+' g';
 const MAC=[['k','Calories','kcal','kcal','var(--tom)'],['p','Protéines','p','g','var(--mint)'],['c','Glucides','c','g','var(--sun)'],['l','Lipides','f','g','var(--lil)']];
 function macroBars(t,T,title,day,mode){
-  return`<div class="card">${title?`<div class="fr" style="font-size:19px;font-weight:600;margin-bottom:6px">${title}</div>`:''}${MAC.map(([k,l,tk,u,col])=>{const v=t[k],g=T[tk],r=g?v/g:0,over=r>1.1;return`<button class="mrow" data-a="macDet" data-d="${day}" data-m="${mode}" data-k="${k}" aria-label="Voir les aliments : ${l}"><div class="row" style="font-weight:800"><span class="grow">${l}</span><b class="num">${f0(v)} / ${f0(g)} ${u}</b></div><div class="bar"><i style="width:${Math.min(100,r*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${over?'Dépassé de '+f0(v-g)+' '+u:'Reste '+f0(Math.max(0,g-v))+' '+u}<span style="float:right">Voir les aliments ›</span></div></button>`}).join('')}</div>`;
+  return`<div class="card">${title?`<div class="fr" style="font-size:19px;font-weight:600;margin-bottom:6px">${title}</div>`:''}${MAC.map(([k,l,tk,u,col])=>{const v=t[k],g=T[tk],r=g?v/g:0,over=r>1.1;return`<button class="mrow" data-a="macDet" data-d="${day}" data-m="top" data-o="${mode}" data-k="${k}" aria-label="Voir les aliments : ${l}"><div class="row" style="font-weight:800"><span class="grow">${l}</span><b class="num">${f0(v)} / ${f0(g)} ${u}</b></div><div class="bar"><i style="width:${Math.min(100,r*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${over?'Dépassé de '+f0(v-g)+' '+u:'Reste '+f0(Math.max(0,g-v))+' '+u}<span style="float:right">Où en trouver ›</span></div></button>`}).join('')}</div>`;
 }
 const FAMS=[['red','Viande rouge','boeuf kebabv steak20'],['vol','Volaille (poulet, dinde)','poulet dinde'],['porc','Porc & jambon','porc jambon'],['fish','Poisson & fruits de mer','saumon thon cabillaud crevettes sushi'],['oeuf','Œufs','oeufs'],['lait','Lait, yaourts & fromages','lait fblanc skyr yaourt emmental fromage mozza feta parmesan creme cheddar'],['veg','Laits végétaux & tofu','laitav laitsoja laitam tofu'],['legum','Légumineuses','lentilles pchiches hrouges houmous'],['fec','Féculents (riz, pâtes, pain…)','avoine pain baguette tortilla riz pates patesc quinoa semoule pdouce pdt galettes pita cereales granola painburger nouilles croutons frites'],['legu','Légumes','brocoli courgette poivron oignon tomate stomate epinards champi carotte hverts concombre salade mais ppois'],['fruit','Fruits','banane frouges avocat pomme orange kiwi dattes jus'],['nuts','Oléagineux & beurre de cacahuète','amandes cacah'],['gras','Huiles, beurre & sauces','huile beurre coco soja pesto sblanche cesar'],['sucre','Sucré & gâteaux','miel choco gateaux croissant soda'],['fast','Fast-food','pizza tacos'],['sup','Whey & compléments','whey']];
 const FAMK={};FAMS.forEach(([id,,ks])=>ks.split(' ').forEach(k=>FAMK[k]=id));
 const GRP2FAM={leg:'legu',fruit:'fruit',fish:'fish',legum:'legum',dairy:'lait',nuts:'nuts',red:'red',char:'porc',fast:'fast'};
 const famOf=it=>FAMK[it.k]||FAMK[it.sk]||GRP2FAM[it.grp]||(/poulet|dinde|volaille/.test(norm(it.n))?'vol':/oeuf/.test(norm(it.n))?'oeuf':'autre');
+const GUIDE={
+p:{t:'Les meilleures sources de protéines',tip:"Vise une source de protéines à chaque repas : ~30 à 40 g le midi et le soir, ~20 g au petit-déj.",F:[
+ ['Volaille',[['Blanc de poulet','1 filet (150 g)',150,'poulet'],['Escalope de dinde','1 escalope (150 g)',150,'dinde']]],
+ ['Viande rouge',[['Steak haché 5 %','1 steak (125 g)',125,'boeuf'],['Rumsteck','1 pièce (150 g)',150,[125,22,0,4]]]],
+ ['Poisson & fruits de mer',[['Thon au naturel','1 boîte (140 g)',140,'thon'],['Pavé de saumon','1 pavé (130 g)',130,'saumon'],['Dos de cabillaud','1 dos (150 g)',150,'cabillaud'],['Sardines en boîte','1 boîte (100 g)',100,[190,24,0,10]],['Crevettes','1 barquette (100 g)',100,'crevettes']]],
+ ['Œufs',[['Œufs','3 œufs (165 g)',165,'oeufs']]],
+ ['Lait, yaourts & fromages',[['Skyr','1 pot (150 g)',150,'skyr'],['Fromage blanc','1 bol (200 g)',200,'fblanc'],['Parmesan','30 g',30,'parmesan'],['Lait de vache','1 grand verre (300 ml)',300,'lait']]],
+ ['Végétal',[['Lentilles (cuites)','1 assiette (200 g)',200,[116,9,20,.4]],['Tofu ferme','150 g',150,'tofu'],['Pois chiches','200 g',200,'pchiches']]],
+ ['Whey',[['Whey','1 dose (30 g)',30,'whey']]]]},
+k:{t:'Les meilleures « bonnes » calories',tip:"Pour prendre du poids sans te gaver : rajoute de l'huile d'olive, du beurre de cacahuète, de l'avoine ou des dattes. Beaucoup de calories dans peu de volume, et c'est sain.",F:[
+ ['Oléagineux',[['Beurre de cacahuète','2 c. à s. (30 g)',30,'cacah'],['Amandes','1 poignée (30 g)',30,'amandes'],['Noix','1 poignée (30 g)',30,[700,15,7,65]]]],
+ ['Huiles',[["Huile d'olive",'1 c. à s. (10 g)',10,'huile']]],
+ ['Féculents',[["Flocons d'avoine",'1 bol (80 g)',80,'avoine'],['Riz','1 portion (100 g cru)',100,'riz'],['Pâtes complètes','1 portion (100 g crues)',100,'patesc'],['Granola','1 bol (60 g)',60,'granola'],['Pain complet','4 tranches (100 g)',100,'pain']]],
+ ['Fruits',[['Dattes','5 dattes (50 g)',50,'dattes'],['Avocat','1 avocat (140 g)',140,'avocat'],['Banane','1 banane (120 g)',120,'banane']]],
+ ['Lait, fromages & œufs',[['Lait entier','1 grand verre (300 ml)',300,[65,3.3,4.8,3.6]],['Fromage (comté…)','1 part (40 g)',40,'fromage'],['Œufs','3 œufs (165 g)',165,'oeufs']]],
+ ['Poisson gras',[['Pavé de saumon','1 pavé (130 g)',130,'saumon']]],
+ ['Sucré malin',[['Chocolat noir','3 carrés (30 g)',30,'choco'],['Miel','1 c. à s. (20 g)',20,'miel']]]]},
+c:{t:'Les meilleures sources de glucides',tip:"Les glucides, c'est ton carburant pour la salle. Mets-en à chaque repas, surtout avant et après l'entraînement.",F:[
+ ['Féculents',[['Riz','1 portion (100 g cru)',100,'riz'],['Pâtes complètes','1 portion (100 g crues)',100,'patesc'],["Flocons d'avoine",'1 bol (80 g)',80,'avoine'],['Quinoa','1 portion (80 g cru)',80,'quinoa'],['Semoule','1 portion (80 g crue)',80,'semoule'],['Pain complet','4 tranches (100 g)',100,'pain']]],
+ ['Tubercules',[['Patate douce','1 grosse (250 g)',250,'pdouce'],['Pommes de terre','250 g',250,'pdt']]],
+ ['Fruits',[['Dattes','5 dattes (50 g)',50,'dattes'],['Banane','1 banane (120 g)',120,'banane'],['Orange','1 orange (150 g)',150,'orange'],['Kiwis','2 kiwis (150 g)',150,'kiwi']]],
+ ['Légumineuses',[['Lentilles (cuites)','1 assiette (200 g)',200,[116,9,20,.4]],['Pois chiches','200 g',200,'pchiches'],['Haricots rouges','200 g',200,'hrouges']]],
+ ['Rapide (après la salle)',[['Miel','1 c. à s. (20 g)',20,'miel']]]]},
+l:{t:'Les meilleures sources de bons lipides',tip:"Les bons gras (huile d'olive, noix, avocat, poisson gras) sont utiles pour tes hormones. À limiter : fritures, charcuterie, viennoiseries, fast-food.",F:[
+ ['Huiles',[["Huile d'olive",'1 c. à s. (10 g)',10,'huile'],['Huile de colza','1 c. à s. (10 g)',10,[900,0,0,100]]]],
+ ['Oléagineux',[['Noix','1 poignée (30 g)',30,[700,15,7,65]],['Amandes','1 poignée (30 g)',30,'amandes'],['Beurre de cacahuète','2 c. à s. (30 g)',30,'cacah']]],
+ ['Avocat',[['Avocat','1 avocat (140 g)',140,'avocat']]],
+ ['Poisson gras',[['Pavé de saumon','1 pavé (130 g)',130,'saumon'],['Maquereau','1 filet (100 g)',100,[240,19,0,18]],['Sardines en boîte','1 boîte (100 g)',100,[190,24,0,10]]]],
+ ['Œufs',[['Œufs','3 œufs (165 g)',165,'oeufs']]],
+ ['Fromages & chocolat',[['Fromage (comté…)','1 part (40 g)',40,'fromage'],['Chocolat noir','3 carrés (30 g)',30,'choco']]]]}};
+function guideSheet(i,k,o){
+  const ix={k:0,p:1,c:2,l:3}[k],[,lab,,u,col]=MAC.find(x=>x[0]===k),G=GUIDE[k];
+  const val=(src,g)=>{const v=Array.isArray(src)?src:ING[src].slice(1,5);return v.map(x=>x*g/100)};
+  const fams=G.F.map(([n,fs])=>({n,fs:fs.map(([fn,por,g,src])=>({fn,por,v:val(src,g)})).sort((a,b)=>b.v[ix]-a.v[ix])}));
+  fams.forEach(f=>f.best=f.fs[0].v[ix]);
+  const mx=Math.max(...fams.map(f=>f.best));
+  sheet(head(G.t,'Par portion normale, du plus au moins riche')+
+  `<p style="font-weight:700;margin:0 2px 12px">💡 ${esc(G.tip)}</p>`+
+  fams.map(f=>`<div class="card" style="padding:8px 16px;margin-bottom:10px"><div class="fr" style="font-size:17px;font-weight:600;margin:4px 0 2px">${esc(f.n)}</div>${f.fs.map(x=>`<div class="mdet"><div class="row" style="font-weight:800"><span class="grow">${esc(x.fn)}</span><b class="num">${f0(x.v[ix])} ${u}</b></div><div class="bar" style="height:10px"><i style="width:${Math.max(4,x.v[ix]/mx*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${esc(x.por)}${k!=='k'?' · '+f0(x.v[0])+' kcal':' · P '+f0(x.v[1])+' · G '+f0(x.v[2])+' · L '+f0(x.v[3])+' g'}</div></div>`).join('')}</div>`).join('')+
+  `<div class="chips" style="margin-top:6px">${MAC.filter(x=>x[0]!==k).map(x=>`<button class="chip" data-a="macDet" data-d="${i}" data-m="top" data-o="${o||'plan'}" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>`+
+  `<button class="btn" style="margin-top:12px;width:100%" data-a="macDet" data-d="${i}" data-m="${o||'plan'}" data-k="${k}">Voir d'où viennent mes ${lab.toLowerCase()} aujourd'hui</button>`);
+}
 function macroSheet(i,mode,k){
   const ix={k:0,p:1,c:2,l:3}[k],[,lab,,u,col]=MAC.find(x=>x[0]===k),dy=PLAN.days[i];
   const rows=[];
@@ -1299,7 +1341,7 @@ document.addEventListener('click',e=>{
   else if(a==='favAlways'){const f=P.fav[+b.dataset.i];f.always=!f.always;if(f.always){applyFav(f,Math.max(0,todayIdx()));PLAN.days.forEach(x=>balance(x))}save();render();toast(f.always?'Ajouté chaque jour à ton menu':'Plus automatique')}
   else if(a==='opt'){const f=b.dataset.f;P[f]=OPT[f][+b.dataset.i][0];document.querySelectorAll('#g_'+f).forEach(g=>g.outerHTML=duo(f));refreshGoal();save()}
   else if(a==='multi'){const f=b.dataset.f,v=MULTI[f][+b.dataset.i][0],ix=P[f].indexOf(v);if(ix<0)P[f].push(v);else P[f].splice(ix,1);document.querySelectorAll('#g_'+f).forEach(g=>g.outerHTML=chips(f));save()}
-  else if(a==='macDet')macroSheet(d,b.dataset.m,k);
+  else if(a==='macDet')(b.dataset.m==='top'?guideSheet(d,k,b.dataset.o):macroSheet(d,b.dataset.m,k));
   else if(a==='goSupp'){closeSheet();ui.tab='me';render();const el=document.getElementById('secSupp');if(el)el.scrollIntoView({block:'start'})}
   else if(a==='supAdd'){const el=b.closest('#g_supc').querySelector('input'),v=el?el.value.trim():'';if(!v)return;if(!P.supc)P.supc=[];P.supc.push({id:uid(),t:v.slice(0,60)});save();document.querySelectorAll('#g_supc').forEach(g=>g.outerHTML=supcBox());const ni=$('#supIn');if(ni)ni.focus()}
   else if(a==='supDel'){P.supc.splice(+b.dataset.i,1);save();document.querySelectorAll('#g_supc').forEach(g=>g.outerHTML=supcBox())}
