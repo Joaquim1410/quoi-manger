@@ -213,7 +213,7 @@ header .logo{width:52px;height:52px;border-radius:16px;border:2.5px solid var(--
 <div id="upd" style="position:fixed;inset:0;z-index:999;background:#ff5b3a;display:grid;place-items:center;color:#fff;font:700 21px Fredoka,Nunito,system-ui,sans-serif;text-align:center"><div><img src="icon-192.png" width="104" height="104" alt="" style="border-radius:26px;border:3px solid #2b1b3d;box-shadow:0 5px 0 #2b1b3d;display:block;margin:0 auto 18px"><span id="updT">Recherche de mise à jour…</span></div></div>
 <script>
 (function(){
-  var V='949d2ae5dc',el=document.getElementById('upd');
+  var V='d72d98aafe',el=document.getElementById('upd');
   function done(){if(el){el.remove();el=null}}
   function check(){
     var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){ac&&ac.abort()},5000);
@@ -664,19 +664,23 @@ const MAC=[['k','Calories','kcal','kcal','var(--tom)'],['p','Protéines','p','g'
 function macroBars(t,T,title,day,mode){
   return`<div class="card">${title?`<div class="fr" style="font-size:19px;font-weight:600;margin-bottom:6px">${title}</div>`:''}${MAC.map(([k,l,tk,u,col])=>{const v=t[k],g=T[tk],r=g?v/g:0,over=r>1.1;return`<button class="mrow" data-a="macDet" data-d="${day}" data-m="${mode}" data-k="${k}" aria-label="Voir les aliments : ${l}"><div class="row" style="font-weight:800"><span class="grow">${l}</span><b class="num">${f0(v)} / ${f0(g)} ${u}</b></div><div class="bar"><i style="width:${Math.min(100,r*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${over?'Dépassé de '+f0(v-g)+' '+u:'Reste '+f0(Math.max(0,g-v))+' '+u}<span style="float:right">Voir les aliments ›</span></div></button>`}).join('')}</div>`;
 }
+const FAMS=[['red','Viande rouge','boeuf kebabv steak20'],['vol','Volaille (poulet, dinde)','poulet dinde'],['porc','Porc & jambon','porc jambon'],['fish','Poisson & fruits de mer','saumon thon cabillaud crevettes sushi'],['oeuf','Œufs','oeufs'],['lait','Lait, yaourts & fromages','lait fblanc skyr yaourt emmental fromage mozza feta parmesan creme cheddar'],['veg','Laits végétaux & tofu','laitav laitsoja laitam tofu'],['legum','Légumineuses','lentilles pchiches hrouges houmous'],['fec','Féculents (riz, pâtes, pain…)','avoine pain baguette tortilla riz pates patesc quinoa semoule pdouce pdt galettes pita cereales granola painburger nouilles croutons frites'],['legu','Légumes','brocoli courgette poivron oignon tomate stomate epinards champi carotte hverts concombre salade mais ppois'],['fruit','Fruits','banane frouges avocat pomme orange kiwi dattes jus'],['nuts','Oléagineux & beurre de cacahuète','amandes cacah'],['gras','Huiles, beurre & sauces','huile beurre coco soja pesto sblanche cesar'],['sucre','Sucré & gâteaux','miel choco gateaux croissant soda'],['fast','Fast-food','pizza tacos'],['sup','Whey & compléments','whey']];
+const FAMK={};FAMS.forEach(([id,,ks])=>ks.split(' ').forEach(k=>FAMK[k]=id));
+const GRP2FAM={leg:'legu',fruit:'fruit',fish:'fish',legum:'legum',dairy:'lait',nuts:'nuts',red:'red',char:'porc',fast:'fast'};
+const famOf=it=>FAMK[it.k]||FAMK[it.sk]||GRP2FAM[it.grp]||(/poulet|dinde|volaille/.test(norm(it.n))?'vol':/oeuf/.test(norm(it.n))?'oeuf':'autre');
 function macroSheet(i,mode,k){
   const ix={k:0,p:1,c:2,l:3}[k],[,lab,,u,col]=MAC.find(x=>x[0]===k),dy=PLAN.days[i];
   const rows=[];
-  const add=(it,from,q=1)=>{const v=it.g/100*it.v[ix]*q;if(v>=.5)rows.push({n:it.n,g:it.g*q,v,from,ml:it.k&&ING[it.k][8]==='ml'})};
+  const add=(it,from,q=1)=>{const v=it.g/100*it.v[ix]*q;if(v>=.5)rows.push({n:it.n,v,f:famOf(it)})};
   const collect=onlyEaten=>{rows.length=0;
     allMeals(dy).forEach(m=>{if(isEmpty(m)||(onlyEaten&&!isEaten(i,m)))return;mealItems(m).forEach(it=>add(it,mealName(m)))});
     if(!onlyEaten||PLAN.eaten[i+'w'])shList(i).forEach(({x,q})=>x.items.forEach(it=>add(it,x.n,q)));};
   let eaten=mode==='eaten';collect(eaten);
   let note='';if(eaten&&!rows.length){collect(false);eaten=false;note="Rien de coché pour l'instant, voici ce qui est prévu."}
-  const by={};rows.forEach(r=>{const key=r.n;if(!by[key])by[key]={n:r.n,g:0,v:0,ml:r.ml,from:new Set()};by[key].g+=r.g;by[key].v+=r.v;by[key].from.add(r.from)});
+  const by={};rows.forEach(r=>{const key=r.f;if(!by[key]){const F=FAMS.find(x=>x[0]===key);by[key]={n:F?F[1]:'Autres',g:0,v:0,foods:{}}}by[key].v+=r.v;by[key].foods[short(r.n)]=(by[key].foods[short(r.n)]||0)+r.v});
   const L=Object.values(by).sort((a,b)=>b.v-a.v),tot=L.reduce((a,x)=>a+x.v,0),mx=L.length?L[0].v:1;
-  sheet(head(lab+' : d\'où ça vient ?',`${DAYS[i]} · ${eaten?'déjà mangé':'prévu'} · ${f0(tot)} ${u}`)+(note?`<p style="font-weight:700;margin:0 2px 10px">${note}</p>`:'')+
-  (L.length?`<div class="card" style="padding:4px 16px">${L.map(x=>`<div class="mdet"><div class="row" style="font-weight:800"><span class="grow">${esc(x.n)} <span class="mute num" style="font-weight:700">${f0(x.g)} ${x.ml?'ml':'g'}</span></span><b class="num">${f0(x.v)} ${u}</b></div><div class="bar" style="height:10px"><i style="width:${(x.v/mx*100).toFixed(0)}%;background:${col}"></i></div><div class="mute" style="font-size:13px;font-weight:700;margin-top:3px">${tot?Math.round(x.v/tot*100):0} % · ${esc([...x.from].join(', '))}</div></div>`).join('')}</div>`:`<p class="mute" style="font-weight:700">Aucun aliment pour ce jour-là.</p>`)+
+  sheet(head(lab+' : dans quels aliments ?',`${DAYS[i]} · ${eaten?'déjà mangé':'prévu'} · ${f0(tot)} ${u}`)+(note?`<p style="font-weight:700;margin:0 2px 10px">${note}</p>`:'')+
+  (L.length?`<div class="card" style="padding:4px 16px">${L.map(x=>`<div class="mdet"><div class="row" style="font-weight:800"><span class="grow">${esc(x.n)}</span><b class="num">${f0(x.v)} ${u} · ${tot?Math.round(x.v/tot*100):0} %</b></div><div class="bar" style="height:10px"><i style="width:${(x.v/mx*100).toFixed(0)}%;background:${col}"></i></div><div class="mute" style="font-size:13px;font-weight:700;margin-top:3px">${esc(Object.entries(x.foods).sort((a,b)=>b[1]-a[1]).map(([n])=>n).join(', '))}</div></div>`).join('')}</div>`:`<p class="mute" style="font-weight:700">Aucun aliment pour ce jour-là.</p>`)+
   `<div class="seg" style="margin-top:12px"><button class="${eaten?'on':''}" data-a="macDet" data-d="${i}" data-m="eaten" data-k="${k}">Déjà mangé</button><button class="${eaten?'':'on'}" data-a="macDet" data-d="${i}" data-m="plan" data-k="${k}">Prévu</button></div>
 <div class="chips" style="margin-top:12px">${MAC.filter(x=>x[0]!==k).map(x=>`<button class="chip" data-a="macDet" data-d="${i}" data-m="${eaten?'eaten':'plan'}" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>`);
 }
