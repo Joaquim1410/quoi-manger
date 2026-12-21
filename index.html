@@ -30,6 +30,7 @@ button:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
 h1,h2,h3,.fr{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
 .mute{color:var(--mute)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.s.num,.mute.num,.tip.num{white-space:normal}
 [hidden]{display:none!important}
 
 header{background:var(--tom);color:#fff;border-bottom:3px solid var(--ink);border-radius:0 0 34px 34px;padding:calc(14px + var(--st)) 0 22px;position:relative;overflow:hidden}
@@ -82,6 +83,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px calc(118px + var(--sb))}
 .ico svg{width:42px;height:42px}
 .lb{font:600 14px Fredoka,sans-serif}
 .meal .t{font-weight:800;line-height:1.25}
+.meal .open,.meal .grow{min-width:0}.meal .ck,.meal>.btn{flex:none}
 .meal .s{font-size:13.5px;color:var(--mute);font-weight:700;margin-top:2px}
 .ck{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;flex:none;background:#fff}
 .ck svg{width:20px;height:20px;opacity:0}
@@ -104,6 +106,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px calc(118px + var(--sb))}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 15px;border-radius:22px;background:#fff;border:2.5px solid var(--ink);font-size:15px;font-weight:800;text-align:left}
+.chip.on{background:var(--ink);color:#fff}
 .chip[aria-pressed=true]{background:var(--sun)}
 .chip.l1{background:#ffe2b8}
 .chip.l2{background:var(--pink);color:#fff;text-decoration:line-through}
@@ -163,7 +166,8 @@ main{max-width:560px;margin:0 auto;padding:18px 16px calc(118px + var(--sb))}
 .pick .s{font-size:13px;color:var(--mute);font-weight:700}
 .tickrow{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:800;width:100%;text-align:left}
 .step{display:flex;align-items:center;gap:6px;flex:none}.step button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--sun);font:700 24px Fredoka,sans-serif;line-height:1;box-shadow:0 3px 0 var(--ink)}.step button:disabled{background:#f3ebf2;opacity:.6;box-shadow:none}.step b{min-width:22px;text-align:center;font-size:20px}
-.noai [data-a=askChef],.noai [data-a=weekChef],.noai [data-a=aiEst],.noai [data-a=sheAi],.noai .photo,.noai #photoHint,.noai .pview,.noai [data-a=photoMeal],.noai .tabs [data-t=chef]{display:none!important}.noai .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.noai [data-a=askChef],.noai [data-a=weekChef],.noai [data-a=aiEst],.noai [data-a=sheAi],.noai .photo,.noai #photoHint,.noai .pview,.noai [data-a=photoMeal],.noai .tabs [data-t=chef]{display:none!important}
+.noai .duo:has(> [data-a=askChef]){grid-template-columns:minmax(0,1fr)}.noai .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mrow{display:block;width:100%;text-align:left;padding:8px 0;border-radius:0}.mrow+.mrow{border-top:2px dashed #eadfe8}.mrow:active{opacity:.7}.mdet{padding:10px 0}.mdet+.mdet{border-top:2px dashed #eadfe8}
 header .logo{width:52px;height:52px;border-radius:16px;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);flex:none;margin-right:12px;background:#ff9cc8}
 .photo{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:22px;background:var(--sun);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;font:600 18px Fredoka,sans-serif;text-align:left;position:relative}
@@ -213,7 +217,7 @@ header .logo{width:52px;height:52px;border-radius:16px;border:2.5px solid var(--
 <div id="upd" style="position:fixed;inset:0;z-index:999;background:#ff5b3a;display:grid;place-items:center;color:#fff;font:700 21px Fredoka,Nunito,system-ui,sans-serif;text-align:center"><div><img src="icon-192.png" width="104" height="104" alt="" style="border-radius:26px;border:3px solid #2b1b3d;box-shadow:0 5px 0 #2b1b3d;display:block;margin:0 auto 18px"><span id="updT">Recherche de mise à jour…</span></div></div>
 <script>
 (function(){
-  var V='e9b41c7251',el=document.getElementById('upd');
+  var V='8b051fc88b',el=document.getElementById('upd');
   function done(){if(el){el.remove();el=null}}
   function check(){
     var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){ac&&ac.abort()},5000);
@@ -397,7 +401,7 @@ const UNIT=[['tranche',k=>({jambon:40,fromage:25,emmental:25,saumon:30,pain:35}[
 const NUMW={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6};
 const LEX=[...Object.entries(DISH).flatMap(([k,d])=>d.w.split('|').map(w=>[w,'d',k])),...Object.entries(SYN).flatMap(([k,v])=>v.split('|').map(w=>[w,'i',k]))].sort((a,b)=>b[0].length-a[0].length);
 
-const DIS=[['poisson','Poisson',['saumon','cabillaud','thon','sushi']],['mer','Crevettes',['crevettes']],['porc','Porc & jambon',['porc','jambon']],['boeuf','Bœuf',['boeuf']],['volaille','Poulet & dinde',['poulet','dinde']],['oeufs','Œufs',['oeufs']],['fromage','Fromage',['emmental','mozza','feta','parmesan','fromage']],['laitage','Lait & yaourts',['lait','fblanc','skyr','creme','yaourt']],['tofu','Tofu',['tofu']],['legumineuses','Lentilles & pois chiches',['lentilles','pchiches','hrouges','houmous']],['champi','Champignons',['champi']],['brocoli','Brocoli',['brocoli']],['epinards','Épinards',['epinards']],['courgette','Courgette',['courgette']],['poivron','Poivron',['poivron']],['avocat','Avocat',['avocat']],['pdouce','Patate douce',['pdouce']],['quinoa','Quinoa',['quinoa']],['coco','Lait de coco',['coco']],['cacah','Beurre de cacahuète',['cacah']],['banane','Banane',['banane']],['oignon','Oignon',['oignon']],['tomate','Tomate',['tomate','stomate']]];
+const DIS=[['poisson','Poisson',['saumon','cabillaud','thon','sushi']],['mer','Crevettes',['crevettes']],['porc','Porc & jambon',['porc','jambon']],['boeuf','Bœuf',['boeuf']],['volaille','Poulet & dinde',['poulet','dinde']],['oeufs','Œufs',['oeufs']],['fromage','Fromage',['emmental','mozza','feta','parmesan','fromage']],['laitage','Lait & yaourts',['lait','fblanc','skyr','creme','yaourt']],['tofu','Tofu',['tofu']],['legumineuses','Lentilles & pois chiches',['lentilles','pchiches','hrouges','houmous']],['champi','Champignons',['champi']],['brocoli','Brocoli',['brocoli']],['epinards','Épinards',['epinards']],['courgette','Courgette',['courgette']],['poivron','Poivron',['poivron']],['avocat','Avocat',['avocat']],['pdouce','Patate douce',['pdouce']],['quinoa','Quinoa',['quinoa']],['coco','Lait de coco',['coco']],['cacah','Beurre de cacahuète',['cacah']],['banane','Banane',['banane']],['oignon','Oignon',['oignon']],['tomate','Tomate',['tomate','stomate']],['saumon','Saumon',['saumon']],['thon','Thon',['thon']],['riz','Riz',['riz']],['pates','Pâtes',['pates','patesc','nouilles']],['pdt','Pommes de terre',['pdt','frites']],['semoule','Semoule',['semoule']],['avoine','Flocons d\'avoine',['avoine']],['pain','Pain',['pain','baguette','painburger']],['carotte','Carottes',['carotte']],['hverts','Haricots verts',['hverts']],['concombre','Concombre',['concombre']],['ppois','Petits pois',['ppois']],['mais','Maïs',['mais']],['frouges','Fruits rouges',['frouges']],['kiwi','Kiwi',['kiwi']],['pomme','Pomme',['pomme']],['orange','Orange',['orange']],['dattes','Dattes',['dattes']],['amandes','Amandes',['amandes']],['miel','Miel',['miel']]];
 const STY=[['poele','Poêlée / wok'],['four','Au four'],['mijote','Mijoté en cocotte'],['salade','Salades & bowls'],['pates','Pâtes'],['wrap','Wraps & sandwichs']];
 const SUPP=[['crea','Créatine','5 g, quand tu veux'],['omega','Oméga 3','pendant un repas'],['multi','Multivitamines','au petit-déj'],['mag','Magnésium','le soir']];
 const SLOT={b:'Petit-déjeuner',l:'Déjeuner',s:'Collation',d:'Dîner',x:'En plus'};
@@ -444,7 +448,10 @@ function targets(p=P){
 /* ---------- aliments & repas ---------- */
 const ingItem=(k,g)=>({k,n:ING[k][0],g,v:ING[k].slice(1,5)});
 function nutItems(items){const o={k:0,p:0,c:0,l:0};items.forEach(it=>{const f=it.g/100;o.k+=it.v[0]*f;o.p+=it.v[1]*f;o.c+=it.v[2]*f;o.l+=it.v[3]*f});return o}
-const mealItems=m=>m.cu?m.cu.items:m.rid?Object.keys(RB[m.rid].i).map(k=>ingItem(k,RB[m.rid].i[k]*m.f)):[];
+const CARBK=new Set('riz pates patesc pdt pdouce quinoa semoule pain baguette avoine tortilla pita galettes nouilles banane dattes granola cereales'.split(' '));
+const PROTK=new Set('poulet dinde boeuf porc thon cabillaud crevettes jambon skyr fblanc saumon tofu steak20'.split(' ').filter(k=>ING[k]));
+const qty=(m,k)=>RB[m.rid].i[k]*m.f*(CARBK.has(k)?(m.cf||1):PROTK.has(k)?(m.pf||1):1);
+const mealItems=m=>m.cu?m.cu.items:m.rid?Object.keys(RB[m.rid].i).map(k=>ingItem(k,qty(m,k))):[];
 const mealNut=m=>nutItems(mealItems(m));
 const mealName=m=>m.cu?m.cu.n:m.rid?RB[m.rid].n:'Rien de prévu';
 const isEmpty=m=>!m.cu&&!m.rid;
@@ -505,7 +512,7 @@ function genWeek(seed,start){
   PLAN.days.forEach(dy=>balance(dy));
 }
 function applyFav(f,from){for(let d=from;d<7;d++){const m=PLAN.days[d].m.find(x=>x.k===f.slot);if(m&&!PLAN.eaten[d+f.slot])setMeal(m,{cu:{n:f.n,items:JSON.parse(JSON.stringify(f.items)),out:!!f.out,fav:f.id}})}}
-function setMeal(m,o){for(const k of['rid','f','src','from','cu','empty'])delete m[k];for(const k in o)if(o[k]!==undefined)m[k]=o[k]}
+function setMeal(m,o){for(const k of['rid','f','cf','pf','src','from','cu','empty'])delete m[k];for(const k in o)if(o[k]!==undefined)m[k]=o[k]}
 function fixRestes(d){
   const dn=PLAN.days[(d+6)%7].m[3],l=PLAN.days[d].m[1];
   if(l.src==='restes'&&(dn.cu||dn.rid!==l.rid)){
@@ -517,10 +524,12 @@ function fixRestes(d){
 function balance(dy){
   const T=targets(),sh={b:.25,l:.3,s:.15,d:.3};
   const cl=x=>Math.min(2.2,Math.max(.6,x));
-  const rec=dy.m.filter(m=>m.rid);
-  const fixed=dy.m.filter(m=>m.cu).reduce((a,m)=>a+mealNut(m).k,0)+(dy.x||[]).reduce((a,m)=>a+mealNut(m).k,0);
+  const di=PLAN.days.indexOf(dy),ate=m=>di>=0&&!!PLAN.eaten[di+m.k];
+  const rec=dy.m.filter(m=>m.rid&&!ate(m));
+  const fixed=dy.m.filter(m=>m.cu||(m.rid&&ate(m))).reduce((a,m)=>a+mealNut(m).k,0)+(dy.x||[]).reduce((a,m)=>a+mealNut(m).k,0);
   const tot=rec.reduce((a,m)=>a+sh[m.k],0)||1,emp=dy.m.filter(isEmpty).reduce((a,m)=>a+sh[m.k],0);
   const base=Math.max(150,(T.kcal-shNut(PLAN.days.indexOf(dy)).k-fixed)*tot/(tot+emp));
+  rec.forEach(m=>{delete m.cf;delete m.pf});
   const fit=()=>{
     rec.forEach(m=>m.f=cl(sh[m.k]/tot*base/nut(RB[m.rid]).k));
     for(let i=0;i<5;i++){const t=rec.reduce((a,m)=>a+nut(RB[m.rid],m.f).k,0)||1,r=base/t;rec.forEach(m=>m.f=cl(m.f*r))}
@@ -528,10 +537,26 @@ function balance(dy){
   };
   fit();
   const sn=dy.m[2];
-  if(sn.rid&&dayTot(dy).p<T.p-8){
+  if(sn.rid&&!ate(sn)&&dayTot(dy).p<T.p-8){
     const never=disKeys(2),cand=R.filter(r=>r.t==='s'&&!Object.keys(r.i).some(k=>never.has(k))).sort((a,b)=>{const x=nut(a),y=nut(b);return y.p/y.k-x.p/x.k})[0];
     if(cand&&cand.id!==sn.rid){sn.rid=cand.id;fit()}
   }
+  carbFix(dy,rec,T);
+}
+/* équilibre des macros à calories égales : plus de féculents si les glucides manquent, moins de viande/poisson si trop de protéines */
+function carbFix(dy,rec,T){
+  rec.forEach(m=>{delete m.cf;delete m.pf});
+  if(!rec.length)return;
+  const d=dayTot(dy),G={O:{k:0,c:0,p:0,l:0},C:{k:0,c:0,p:0,l:0},P:{k:0,c:0,p:0,l:0}};
+  rec.forEach(m=>mealItems(m).forEach(it=>{const o=G[CARBK.has(it.k)?'C':PROTK.has(it.k)?'P':'O'],f=it.g/100;o.k+=it.v[0]*f;o.c+=it.v[2]*f;o.p+=it.v[1]*f;o.l+=it.v[3]*f}));
+  const R={k:0,c:0,p:0,l:0};for(const g of'OCP')for(const x in R)R[x]+=G[g][x];
+  const F={k:d.k-R.k,c:d.c-R.c,p:d.p-R.p,l:d.l-R.l};
+  const ev=(c,q)=>{const t=x=>G.O[x]+c*G.C[x]+q*G.P[x],a=R.k/t('k');return{a,c,q,carb:F.c+a*t('c'),prot:F.p+a*t('p'),fat:F.l+a*t('l')}};
+  const sc=x=>Math.abs(x.carb-T.c)/T.c+Math.max(0,x.prot-T.p*1.15)/T.p*.6+Math.max(0,T.p*1.02-x.prot)/T.p*4+Math.max(0,x.fat-T.f*1.15)/T.f*.4+(x.c-1)*.04+(1-x.q)*.04+(x.a<.75||x.a>1.3?1:0);
+  let best=ev(1,1),bs=sc(best);
+  for(let c=1;c<=1.8001;c+=.05)for(let q=.6;q<=1.0001;q+=.05){const x=ev(c,q),v=sc(x);if(v<bs-1e-9){bs=v;best=x}}
+  if(best.c===1&&best.q===1)return;
+  rec.forEach(m=>{m.f=Math.round(m.f*best.a*100)/100;m.cf=Math.round(best.c*100)/100;m.pf=Math.round(best.q*100)/100});
 }
 const allMeals=dy=>[...dy.m,...(dy.x||[])];
 const isEaten=(i,m)=>m.k==='x'?!!m.eaten:!!PLAN.eaten[i+m.k];
@@ -585,7 +610,7 @@ function save(){
   try{localStorage.setItem('quoimanger1',JSON.stringify(st))}catch(e){}
   if(ref&&dbReady){clearTimeout(wt);wt=setTimeout(()=>{const v=JSON.parse(JSON.stringify(st));wq=wq.then(()=>ref.set(v)).catch(()=>toast('Sauvegarde en ligne impossible, gardée sur cet appareil'))},600)}
 }
-function adopt(s){P=mig({...DEF,...s.profile});PLAN=s.plan||null;CHAT=s.chat||[];savedAt=s.savedAt||0;if(PLAN){PLAN.days.forEach(d=>{if(!d.x)d.x=[]});if(!PLAN.shk)PLAN.shk={}}}
+function adopt(s){P=mig({...DEF,...s.profile});PLAN=s.plan||null;CHAT=s.chat||[];savedAt=s.savedAt||0;if(PLAN){PLAN.days.forEach(d=>{if(!d.x)d.x=[]});if(!PLAN.shk)PLAN.shk={};if(!PLAN.mv2){PLAN.mv2=1;try{PLAN.days.forEach(d=>balance(d))}catch(e){}}}}
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem('quoimanger1')||'null');if(s&&s.profile)adopt(s)}catch(e){}}
 async function initDb(){
   try{
@@ -604,7 +629,7 @@ async function initDb(){
 /* ---------- ui de base ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 let COMP=null;
-const sheet=h=>{const p=$('#sheet .panel'),keep=!$('#sheet').hidden?p.scrollTop:0;$('#sheetIn').innerHTML=h;$('#sheet').hidden=false;p.scrollTop=keep};
+const sheet=h=>{const p=$('#sheet .panel'),t0=($('#sheetIn h3')||{}).textContent;let keep=!$('#sheet').hidden?p.scrollTop:0;$('#sheetIn').innerHTML=h;if(($('#sheetIn h3')||{}).textContent!==t0)keep=0;$('#sheet').hidden=false;p.scrollTop=keep};
 const closeSheet=()=>{$('#sheet').hidden=true;$('#sheetIn').innerHTML='';COMP=null};
 function shPickSheet(i){
   const m=shMap(i),tot=shNut(i);
@@ -662,7 +687,7 @@ function fmtG(k,g){
 const fmtI=it=>it.k?fmtG(it.k,it.g):Math.round(it.g)+' g';
 const MAC=[['k','Calories','kcal','kcal','var(--tom)'],['p','Protéines','p','g','var(--mint)'],['c','Glucides','c','g','var(--sun)'],['l','Lipides','f','g','var(--lil)']];
 function macroBars(t,T,title,day,mode){
-  return`<div class="card">${title?`<div class="fr" style="font-size:19px;font-weight:600;margin-bottom:6px">${title}</div>`:''}${MAC.map(([k,l,tk,u,col])=>{const v=t[k],g=T[tk],r=g?v/g:0,over=r>1.1;return`<button class="mrow" data-a="macDet" data-d="${day}" data-m="top" data-o="${mode}" data-k="${k}" aria-label="Voir les aliments : ${l}"><div class="row" style="font-weight:800"><span class="grow">${l}</span><b class="num">${f0(v)} / ${f0(g)} ${u}</b></div><div class="bar"><i style="width:${Math.min(100,r*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${over?'Dépassé de '+f0(v-g)+' '+u:'Reste '+f0(Math.max(0,g-v))+' '+u}<span style="float:right">Où en trouver ›</span></div></button>`}).join('')}</div>`;
+  return`<div class="card">${title?`<div class="fr" style="font-size:19px;font-weight:600;margin-bottom:6px">${title}</div>`:''}${MAC.map(([k,l,tk,u,col])=>{const v=t[k],g=T[tk],r=g?v/g:0,over=r>1.1;return`<button class="mrow" data-a="macDet" data-d="${day}" data-m="top" data-o="${mode}" data-k="${k}" aria-label="Voir les aliments : ${l}"><div class="row" style="font-weight:800"><span class="grow">${l}</span><b class="num">${f0(v)} / ${f0(g)} ${u}</b></div><div class="bar"><i style="width:${Math.min(100,r*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${over?(k==='p'&&r<1.6?'+'+f0(v-g)+' g, pas de souci':'Dépassé de '+f0(v-g)+' '+u):'Reste '+f0(Math.max(0,g-v))+' '+u}<span style="float:right">Où en trouver ›</span></div></button>`}).join('')}<button class="mrow" data-a="nutHub" data-d="${day}" data-m="${mode}" style="font-weight:800">Fibres, vitamines, minéraux… <span style="float:right">Tout voir ›</span></button></div>`;
 }
 const FAMS=[['red','Viande rouge','boeuf kebabv steak20'],['vol','Volaille (poulet, dinde)','poulet dinde'],['porc','Porc & jambon','porc jambon'],['fish','Poisson & fruits de mer','saumon thon cabillaud crevettes sushi'],['oeuf','Œufs','oeufs'],['lait','Lait, yaourts & fromages','lait fblanc skyr yaourt emmental fromage mozza feta parmesan creme cheddar'],['veg','Laits végétaux & tofu','laitav laitsoja laitam tofu'],['legum','Légumineuses','lentilles pchiches hrouges houmous'],['fec','Féculents (riz, pâtes, pain…)','avoine pain baguette tortilla riz pates patesc quinoa semoule pdouce pdt galettes pita cereales granola painburger nouilles croutons frites'],['legu','Légumes','brocoli courgette poivron oignon tomate stomate epinards champi carotte hverts concombre salade mais ppois'],['fruit','Fruits','banane frouges avocat pomme orange kiwi dattes jus'],['nuts','Oléagineux & beurre de cacahuète','amandes cacah'],['gras','Huiles, beurre & sauces','huile beurre coco soja pesto sblanche cesar'],['sucre','Sucré & gâteaux','miel choco gateaux croissant soda'],['fast','Fast-food','pizza tacos'],['sup','Whey & compléments','whey']];
 const FAMK={};FAMS.forEach(([id,,ks])=>ks.split(' ').forEach(k=>FAMK[k]=id));
@@ -698,18 +723,122 @@ l:{t:'Les meilleures sources de bons lipides',tip:"Les bons gras (huile d'olive,
  ['Poisson gras',[['Pavé de saumon','1 pavé (130 g)',130,'saumon'],['Maquereau','1 filet (100 g)',100,[240,19,0,18]],['Sardines en boîte','1 boîte (100 g)',100,[190,24,0,10]]]],
  ['Œufs',[['Œufs','3 œufs (165 g)',165,'oeufs']]],
  ['Fromages & chocolat',[['Fromage (comté…)','1 part (40 g)',40,'fromage'],['Chocolat noir','3 carrés (30 g)',30,'choco']]]]}};
-function guideSheet(i,k,o){
-  const ix={k:0,p:1,c:2,l:3}[k],[,lab,,u,col]=MAC.find(x=>x[0]===k),G=GUIDE[k];
-  const val=(src,g)=>{const v=Array.isArray(src)?src:ING[src].slice(1,5);return v.map(x=>x*g/100)};
-  const fams=G.F.map(([n,fs])=>({n,fs:fs.map(([fn,por,g,src])=>({fn,por,v:val(src,g)})).sort((a,b)=>b.v[ix]-a.v[ix])}));
-  fams.forEach(f=>f.best=f.fs[0].v[ix]);
-  const mx=Math.max(...fams.map(f=>f.best));
-  sheet(head(G.t,'Par portion normale, du plus au moins riche')+
-  `<p style="font-weight:700;margin:0 2px 12px">💡 ${esc(G.tip)}</p>`+
-  fams.map(f=>`<div class="card" style="padding:8px 16px;margin-bottom:10px"><div class="fr" style="font-size:17px;font-weight:600;margin:4px 0 2px">${esc(f.n)}</div>${f.fs.map(x=>`<div class="mdet"><div class="row" style="font-weight:800"><span class="grow">${esc(x.fn)}</span><b class="num">${f0(x.v[ix])} ${u}</b></div><div class="bar" style="height:10px"><i style="width:${Math.max(4,x.v[ix]/mx*100).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${esc(x.por)}${k!=='k'?' · '+f0(x.v[0])+' kcal':' · P '+f0(x.v[1])+' · G '+f0(x.v[2])+' · L '+f0(x.v[3])+' g'}</div></div>`).join('')}</div>`).join('')+
-  `<div class="chips" style="margin-top:6px">${MAC.filter(x=>x[0]!==k).map(x=>`<button class="chip" data-a="macDet" data-d="${i}" data-m="top" data-o="${o||'plan'}" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>`+
-  `<button class="btn" style="margin-top:12px;width:100%" data-a="macDet" data-d="${i}" data-m="${o||'plan'}" data-k="${k}">Voir d'où viennent mes ${lab.toLowerCase()} aujourd'hui</button>`);
+/* guide des nutriments : valeurs moyennes par portion (Ciqual / USDA), besoins = adulte (ANSES) */
+const NUTG={
+fib:{n:'Fibres',u:'g',ref:30,col:'#7cc96b',g:'Macros',why:"Elles calent, aident la digestion et le transit.",tip:"Avec un gros appétit à remplir, vas-y doucement : trop de fibres coupent la faim. Bois bien.",F:[
+ ['Légumineuses',[['Haricots rouges','200 g',12],['Lentilles (cuites)','1 assiette (200 g)',11],['Pois chiches','200 g',10]]],
+ ['Céréales complètes',[["Flocons d'avoine",'1 bol (80 g)',8],['Pâtes complètes','100 g crues',8],['Pain complet','4 tranches (100 g)',7],['Quinoa','80 g cru',5.5]]],
+ ['Fruits',[['Avocat','1 avocat (140 g)',9],['Framboises','1 barquette (125 g)',8],['Poire','1 poire (180 g)',5.5],['Kiwis','2 kiwis (150 g)',4.5],['Dattes','5 dattes (50 g)',4],['Pomme','1 pomme (150 g)',3.5]]],
+ ['Légumes',[['Petits pois','150 g',8],['Brocoli','200 g',6],['Carottes','150 g',4]]],
+ ['Graines & oléagineux',[['Graines de chia','1 c. à s. (15 g)',5],['Amandes','1 poignée (30 g)',3.7]]]]},
+o3:{n:'Oméga 3',u:'g',ref:3,col:'#5aa9e6',g:'Bons gras',why:"Bons pour le cœur, le cerveau et la récup après la salle.",tip:"Ceux du poisson gras (EPA, DHA) sont les plus utiles : 2 fois par semaine, dont 1 poisson gras. Tes gélules d'oméga 3 complètent.",F:[
+ ['Poisson gras',[['Pavé de saumon','1 pavé (130 g)',2.8],['Maquereau','1 filet (100 g)',2.5],['Sardines en boîte','1 boîte (100 g)',1.5],['Hareng','1 filet (100 g)',1.7],['Truite','1 filet (130 g)',1.3]]],
+ ['Graines & noix',[['Graines de chia','1 c. à s. (15 g)',2.7],['Noix','1 poignée (30 g)',2.7],['Graines de lin moulues','1 c. à s. (10 g)',2.3]]],
+ ['Huiles',[['Huile de colza','1 c. à s. (10 g)',.9],['Huile de noix','1 c. à s. (10 g)',1.2]]],
+ ['Autres',[['Œufs','3 œufs (165 g)',.2],['Tofu','150 g',.6]]]]},
+ca:{n:'Calcium',u:'mg',ref:950,col:'#9fc4e8',g:'Minéraux',why:"Pour les os, les muscles et les nerfs.",F:[
+ ['Fromages',[['Comté','1 part (40 g)',400],['Parmesan','30 g',360],['Emmental râpé','30 g',300],['Feta','40 g',190]]],
+ ['Lait & yaourts',[['Lait de vache','1 grand verre (300 ml)',360],['Lait de soja enrichi','1 grand verre (300 ml)',360],['Fromage blanc','1 bol (200 g)',220],['Yaourt nature','1 pot (125 g)',175],['Skyr','1 pot (150 g)',150]]],
+ ['Poisson',[['Sardines (avec arêtes)','1 boîte (100 g)',350]]],
+ ['Eaux riches en calcium',[['Eau type Contrex ou Courmayeur','1 litre',480]]],
+ ['Végétal',[['Tofu ferme','150 g',230],['Amandes','1 poignée (30 g)',75],['Brocoli','200 g',90]]]]},
+fe:{n:'Fer',u:'mg',ref:11,col:'#d0624f',g:'Minéraux',why:"Transporte l'oxygène dans le sang : contre la fatigue, utile pour l'endurance.",tip:"Le fer des végétaux passe mieux avec de la vitamine C (poivron, kiwi, agrume). Évite le thé ou le café pendant le repas.",F:[
+ ['Viande rouge',[['Rumsteck','1 pièce (150 g)',3.5],['Steak haché 5 %','1 steak (125 g)',3.3],['Boudin noir','1 boudin (100 g)',15]]],
+ ['Fruits de mer & poisson',[['Moules','1 assiette (100 g de chair)',6.7],['Sardines en boîte','1 boîte (100 g)',2.6]]],
+ ['Légumineuses',[['Lentilles (cuites)','1 assiette (200 g)',6.6],['Pois chiches','200 g',2.6]]],
+ ['Céréales & graines',[['Quinoa','80 g cru',3.6],["Flocons d'avoine",'1 bol (80 g)',3.4],['Graines de courge','1 poignée (30 g)',2.6]]],
+ ['Végétal',[['Tofu ferme','150 g',4],['Épinards (cuits)','200 g',4],['Chocolat noir','3 carrés (30 g)',3.3]]],
+ ['Œufs',[['Œufs','3 œufs (165 g)',3]]]]},
+mg:{n:'Magnésium',u:'mg',ref:420,col:'#8b7fd6',g:'Minéraux',why:"Contre la fatigue et les crampes, pour les muscles et le sommeil.",tip:"Ton complément de magnésium aide, mais les aliments comptent aussi.",F:[
+ ['Graines & oléagineux',[['Graines de courge','1 poignée (30 g)',165],['Amandes','1 poignée (30 g)',80],['Noix de cajou','1 poignée (30 g)',80]]],
+ ['Céréales',[['Quinoa','80 g cru',160],['Riz complet','100 g cru',120],["Flocons d'avoine",'1 bol (80 g)',105],['Pain complet','4 tranches (100 g)',75]]],
+ ['Eaux riches en magnésium',[['Eau type Hépar','1 litre',119]]],
+ ['Légumes & légumineuses',[['Épinards (cuits)','200 g',130],['Haricots rouges','200 g',80],['Lentilles (cuites)','1 assiette (200 g)',70]]],
+ ['Autres',[['Tofu ferme','150 g',90],['Chocolat noir','3 carrés (30 g)',65],['Banane','1 banane (120 g)',35]]]]},
+kal:{n:'Potassium',u:'mg',ref:3500,col:'#e0a33b',g:'Minéraux',why:"Pour les muscles et le cœur, et contre les crampes.",F:[
+ ['Tubercules',[['Pommes de terre','250 g',900],['Patate douce','1 grosse (250 g)',850]]],
+ ['Fruits',[['Avocat','1 avocat (140 g)',690],['Abricots secs','1 poignée (40 g)',440],['Kiwis','2 kiwis (150 g)',450],['Banane','1 banane (120 g)',430],['Dattes','5 dattes (50 g)',330]]],
+ ['Légumes & légumineuses',[['Épinards (cuits)','200 g',780],['Haricots blancs','200 g',700],['Lentilles (cuites)','1 assiette (200 g)',600],['Tomates','2 tomates (200 g)',470]]],
+ ['Viande & poisson',[['Blanc de poulet','1 filet (150 g)',500],['Pavé de saumon','1 pavé (130 g)',470]]],
+ ['Lait',[['Lait de vache','1 grand verre (300 ml)',450]]]]},
+zn:{n:'Zinc',u:'mg',ref:11,col:'#a0a6b4',g:'Minéraux',why:"Pour l'immunité, la peau et la testostérone.",F:[
+ ['Fruits de mer',[['Huîtres','6 huîtres',15],['Crevettes','100 g',1.3]]],
+ ['Viande',[['Rumsteck','1 pièce (150 g)',6],['Steak haché 5 %','1 steak (125 g)',6],['Filet mignon de porc','150 g',3],['Escalope de dinde','150 g',1.8],['Blanc de poulet','1 filet (150 g)',1.2]]],
+ ['Céréales & graines',[["Flocons d'avoine",'1 bol (80 g)',2.9],['Graines de courge','1 poignée (30 g)',2.3],['Noix de cajou','1 poignée (30 g)',1.7]]],
+ ['Légumineuses',[['Lentilles (cuites)','1 assiette (200 g)',2.6]]],
+ ['Œufs & fromage',[['Œufs','3 œufs (165 g)',2],['Comté','1 part (40 g)',1.6]]]]},
+io:{n:'Iode',u:'µg',ref:150,col:'#6fb7b0',g:'Minéraux',why:"Pour la thyroïde, qui règle ton métabolisme.",F:[
+ ['Poisson & fruits de mer',[['Dos de cabillaud','1 dos (150 g)',200],['Moules','1 assiette (100 g de chair)',140],['Crevettes','100 g',35]]],
+ ['Lait & œufs',[['Lait de vache','1 grand verre (300 ml)',80],['Œufs','3 œufs (165 g)',75],['Yaourt nature','1 pot (125 g)',30]]],
+ ['Sel',[['Sel iodé','1 pincée (1 g)',15]]]]},
+se:{n:'Sélénium',u:'µg',ref:70,col:'#c49a6c',g:'Minéraux',why:"Antioxydant, aide l'immunité et la thyroïde.",tip:"2 noix du Brésil par jour suffisent, pas plus.",F:[
+ ['Oléagineux',[['Noix du Brésil','2 noix (8 g)',150]]],
+ ['Poisson & fruits de mer',[['Thon au naturel','1 boîte (140 g)',100],['Sardines en boîte','1 boîte (100 g)',50],['Pavé de saumon','1 pavé (130 g)',40],['Crevettes','100 g',40]]],
+ ['Œufs & viande',[['Œufs','3 œufs (165 g)',50],['Blanc de poulet','1 filet (150 g)',35]]]]},
+vc:{n:'Vitamine C',u:'mg',ref:110,col:'#ffa23b',g:'Vitamines',why:"Pour l'immunité, la récup et pour mieux absorber le fer.",tip:"Elle s'abîme à la cuisson : mange des fruits et légumes crus chaque jour.",F:[
+ ['Fruits',[['Kiwis','2 kiwis (150 g)',110],['Fraises','1 barquette (150 g)',90],['Orange','1 orange (150 g)',80],["Jus d'orange pressé",'1 verre (200 ml)',80]]],
+ ['Légumes',[['Poivron rouge','1/2 poivron (100 g)',150],['Brocoli','200 g',90],['Tomates','2 tomates (200 g)',30],['Pommes de terre','250 g',25]]]]},
+vd:{n:'Vitamine D',u:'µg',ref:15,col:'#ffd23f',g:'Vitamines',why:"Pour les os, les muscles et le moral. Surtout fabriquée grâce au soleil.",tip:"En hiver on en manque souvent. Ton multivitamine en contient peut-être : regarde l'étiquette.",F:[
+ ['Poisson gras',[['Hareng','1 filet (100 g)',15],['Pavé de saumon','1 pavé (130 g)',10],['Maquereau','1 filet (100 g)',8],['Sardines en boîte','1 boîte (100 g)',7],['Thon au naturel','1 boîte (140 g)',3]]],
+ ['Œufs',[['Œufs','3 œufs (165 g)',3]]],
+ ['Autres',[['Champignons','150 g',.5],['Beurre','10 g',.1]]]]},
+b12:{n:'Vitamine B12',u:'µg',ref:4,col:'#e57ba6',g:'Vitamines',why:"Pour l'énergie, les nerfs et les globules rouges.",tip:"On ne la trouve que dans les produits animaux.",F:[
+ ['Fruits de mer & poisson',[['Moules','1 assiette (100 g de chair)',20],['Sardines en boîte','1 boîte (100 g)',8],['Maquereau','1 filet (100 g)',8],['Pavé de saumon','1 pavé (130 g)',4],['Thon au naturel','1 boîte (140 g)',3]]],
+ ['Viande',[['Steak haché 5 %','1 steak (125 g)',2.5],['Rumsteck','1 pièce (150 g)',2.5]]],
+ ['Œufs & laitages',[['Œufs','3 œufs (165 g)',2],['Lait de vache','1 grand verre (300 ml)',1.2],['Emmental râpé','30 g',.9]]]]},
+b9:{n:'Vitamine B9 (folates)',u:'µg',ref:330,col:'#5fbf7f',g:'Vitamines',why:"Pour fabriquer de nouvelles cellules, dont celles du sang.",F:[
+ ['Légumineuses',[['Lentilles (cuites)','1 assiette (200 g)',360],['Pois chiches','200 g',140]]],
+ ['Légumes verts',[['Épinards (cuits)','200 g',290],['Asperges','150 g',220],['Brocoli','200 g',200],['Salade romaine','1 bol (100 g)',135]]],
+ ['Fruits',[['Avocat','1 avocat (140 g)',115],['Orange','1 orange (150 g)',45]]],
+ ['Œufs',[['Œufs','3 œufs (165 g)',75]]]]},
+va:{n:'Vitamine A',u:'µg',ref:750,col:'#f08a3c',g:'Vitamines',why:"Pour les yeux, la peau et l'immunité.",F:[
+ ['Légumes orange',[['Patate douce','1 grosse (250 g)',2400],['Carottes','150 g',1250],['Courge butternut','200 g',1000]]],
+ ['Légumes verts',[['Épinards (cuits)','200 g',1000],['Poivron rouge','1/2 poivron (100 g)',160]]],
+ ['Fruits',[['Melon','1/4 melon (200 g)',340],['Mangue','1/2 mangue (150 g)',80]]],
+ ['Œufs & laitages',[['Œufs','3 œufs (165 g)',260],['Comté','1 part (40 g)',110],['Beurre','10 g',70]]]]},
+ve:{n:'Vitamine E',u:'mg',ref:10.5,col:'#b6c94a',g:'Vitamines',why:"Antioxydant, protège les cellules.",F:[
+ ['Graines & oléagineux',[['Graines de tournesol','1 poignée (30 g)',10.5],['Amandes','1 poignée (30 g)',7.5],['Noisettes','1 poignée (30 g)',4.5],['Beurre de cacahuète','2 c. à s. (30 g)',2.7]]],
+ ['Huiles',[['Huile de tournesol','1 c. à s. (10 g)',4.1],['Huile de colza','1 c. à s. (10 g)',1.8],["Huile d'olive",'1 c. à s. (10 g)',1.4]]],
+ ['Légumes & fruits',[['Épinards (cuits)','200 g',4],['Avocat','1 avocat (140 g)',2.8]]],
+ ['Poisson',[['Pavé de saumon','1 pavé (130 g)',2]]]]},
+su:{n:'Sucres ajoutés',u:'g',ref:50,col:'#ff7aa8',g:'À limiter',lim:1,why:"Pas interdits, mais à garder raisonnables. Plutôt autour de l'entraînement.",tip:"Pour prendre du poids, préfère les bonnes calories (avoine, riz, oléagineux) au sucré.",F:[
+ ['Boissons',[['Soda','1 canette (33 cl)',35],["Jus d'orange (bouteille)",'1 verre (25 cl)',22]]],
+ ['Sucré',[['Barre chocolatée','1 barre (50 g)',25],['Pâte à tartiner','1 c. à s. (20 g)',11],['Biscuits','4 biscuits (40 g)',12],['Miel','1 c. à s. (20 g)',16]]],
+ ['Petit-déj & laitages',[['Céréales du petit-déj','1 bol (50 g)',12],['Yaourt aux fruits','1 pot (125 g)',16]]],
+ ['Sauces',[['Ketchup','1 c. à s. (15 g)',3.5]]]]},
+na:{n:'Sel',u:'g',ref:6,col:'#9aa4b8',g:'À limiter',lim:1,why:"Un peu, ça va (surtout si tu transpires à la salle). Trop, ça fait monter la tension.",F:[
+ ['Fast-food & plats tout prêts',[['Kebab frites','1 kebab',4],['Plat préparé','1 barquette (300 g)',2.7],['Pizza','1/2 pizza (200 g)',2.6],['Burger','1 burger',2.3]]],
+ ['Sauces & bouillons',[['Bouillon cube','1 cube',4.5],['Sauce soja','1 c. à s. (15 ml)',2.4]]],
+ ['Charcuterie & poisson fumé',[['Saumon fumé','2 tranches (60 g)',1.8],['Jambon blanc','2 tranches (90 g)',1.7]]],
+ ['Pain & fromage',[['Baguette','1/2 baguette (125 g)',1.7],['Feta','40 g',1.1]]],
+ ['Snacks',[['Chips','1 petit paquet (45 g)',.6]]]]}};
+const NGRP=['Macros','Bons gras','Vitamines','Minéraux','À limiter'];
+const NLIST=()=>[...MAC.map(([k,n])=>({k,n,g:'Macros'})),...Object.entries(NUTG).map(([k,x])=>({k,n:x.n,g:x.g}))];
+function nutNav(i,k,o){
+  return NGRP.map(g=>`<div class="mute" style="font-size:13px;font-weight:800;margin:12px 2px 6px;text-transform:uppercase;letter-spacing:.04em">${g}</div><div class="chips">${NLIST().filter(x=>x.g===g).map(x=>`<button class="chip${x.k===k?' on':''}" data-a="macDet" data-d="${i}" data-m="top" data-o="${o||'plan'}" data-k="${x.k}">${esc(x.n)}</button>`).join('')}</div>`).join('');
 }
+function nutHub(i,o){
+  sheet(head('Tous les nutriments','Touche-en un pour voir les meilleurs aliments')+`<p style="font-weight:700;margin:0 2px 4px">Les 4 grands (calories, protéines, glucides, lipides) sont suivis jour par jour. Pour le reste (fibres, vitamines, minéraux), voici où les trouver.</p>`+nutNav(i,'',o));
+}
+function guideSheet(i,k,o){
+  let G,unit,col,ref,fams,lim=0,ix=-1;
+  if(GUIDE[k]){const m=MAC.find(x=>x[0]===k),T=targets();ix={k:0,p:1,c:2,l:3}[k];unit=m[3];col=m[4];ref=T[m[2]];G=GUIDE[k];
+    const val=(src,g)=>{const v=Array.isArray(src)?src:ING[src].slice(1,5);return v.map(x=>x*g/100)};
+    fams=G.F.map(([n,fs])=>({n,fs:fs.map(([fn,por,g,src])=>{const v=val(src,g);return{fn,por,a:v[ix],sub:k!=='k'?f0(v[0])+' kcal':'P '+f0(v[1])+' · G '+f0(v[2])+' · L '+f0(v[3])+' g'}})}));
+  }else{G=NUTG[k];if(!G)return;unit=G.u;col=G.col;ref=G.ref;lim=G.lim;
+    fams=G.F.map(([n,fs])=>({n,fs:fs.map(([fn,por,a])=>({fn,por,a,sub:''}))}));G={t:lim?G.n+' : où il y en a le plus':'Les meilleures sources '+deOf(G.n),tip:G.tip,why:G.why};}
+  fams.forEach(f=>{f.fs.sort((a,b)=>b.a-a.a);f.best=f.fs[0].a});fams.sort((a,b)=>b.best-a.best);
+  const mx=Math.max(...fams.map(f=>f.best)),fmt=v=>v<10&&v%1?String(+v.toFixed(1)).replace('.',','):f0(v);
+  const pc=v=>ref?Math.round(v/ref*100):0;
+  sheet(head(G.t,(lim?'Par portion, max conseillé ≈ ':'Par portion normale · besoin ≈ ')+fmt(ref)+' '+unit+' par jour')+
+  (G.why?`<p style="font-weight:700;margin:0 2px 8px">${esc(G.why)}</p>`:'')+(G.tip?`<p style="font-weight:700;margin:0 2px 12px">💡 ${esc(G.tip)}</p>`:'')+
+  fams.map(f=>`<div class="card" style="padding:8px 16px;margin-bottom:10px"><div class="fr" style="font-size:17px;font-weight:600;margin:4px 0 2px">${esc(f.n)}</div>${f.fs.map(x=>`<div class="mdet"><div class="row" style="font-weight:800"><span class="grow">${esc(x.fn)}</span><b class="num">${fmt(x.a)} ${unit}</b></div><div class="bar" style="height:10px"><i style="width:${Math.max(4,Math.min(100,x.a/mx*100)).toFixed(0)}%;background:${col}"></i></div><div class="mute num" style="font-size:13px;font-weight:700;margin-top:3px">${esc(x.por)}${ref?' · '+pc(x.a)+(lim?' % du max':' % de ta journée'):''}${x.sub?' · '+x.sub:''}</div></div>`).join('')}</div>`).join('')+
+  `<p class="mute" style="font-size:12px;font-weight:700;margin:4px 2px">Valeurs moyennes indicatives (tables Ciqual / USDA).</p>`+
+  (GUIDE[k]?`<button class="btn" style="margin-top:8px;width:100%" data-a="macDet" data-d="${i}" data-m="${o||'plan'}" data-k="${k}">Voir d'où viennent mes ${m4(k)} ${o==='eaten'?"aujourd'hui":'ce jour-là'}</button>`:'')+
+  `<div class="fr" style="font-size:17px;font-weight:600;margin:18px 2px 0">Autres nutriments</div>`+nutNav(i,k,o));
+}
+const deOf=n=>{const w=/^Vitamine/.test(n)?n:n.toLowerCase();return(/^[aeiouyéèêoœ]/i.test(w)?"d'":'de ')+w};
+const m4=k=>({k:'calories',p:'protéines',c:'glucides',l:'lipides'})[k];
 function macroSheet(i,mode,k){
   const ix={k:0,p:1,c:2,l:3}[k],[,lab,,u,col]=MAC.find(x=>x[0]===k),dy=PLAN.days[i];
   const rows=[];
@@ -742,12 +871,12 @@ function mealNote(i,m){
 function mealRow(i,m){
   if(isEmpty(m))return`<div class="meal"><button class="open" data-a="meal" data-d="${i}" data-k="${m.k}"><span class="ico" style="background:#fff;opacity:.55">${ART[m.k]}</span><div class="grow"><div class="lb">${SLOT[m.k]}</div><div class="t" style="color:var(--mute)">Rien de prévu</div></div></button><button class="btn sm sun" data-a="meal" data-d="${i}" data-k="${m.k}" aria-label="Ajouter un ${SLOT[m.k].toLowerCase()}">+ Ajouter</button></div>`;
   const n=mealNut(m),on=isEaten(i,m),key=m.k==='x'?'x:'+m.id:m.k;
-  return`<div class="meal"><button class="open" data-a="meal" data-d="${i}" data-k="${key}"><span class="ico" style="background:${SCOL[m.k]}">${ART[m.k]}</span><div class="grow"><div class="lb">${SLOT[m.k]}</div><div class="t">${esc(mealName(m))}</div><div class="s num">${f0(n.k)} kcal · P ${f0(n.p)} · G ${f0(n.c)} · L ${f0(n.l)} g${m.rid&&(m.src==='fresh'||m.k!=='l')?' · '+RB[m.rid].min+' min':''}</div>${mealNote(i,m)}</div></button><button class="ck ${on?'on':''}" data-a="eat" data-d="${i}" data-k="${key}" aria-label="Mangé : ${esc(mealName(m))}" aria-pressed="${on}">${ICK}</button></div>`;
+  return`<div class="meal"><button class="open" data-a="meal" data-d="${i}" data-k="${key}"><span class="ico" style="background:${SCOL[m.k]}">${ART[m.k]}</span><div class="grow"><div class="lb">${SLOT[m.k]}</div><div class="t">${esc(mealName(m))}</div><div class="s num">${f0(n.k)}&nbsp;kcal · P&nbsp;${f0(n.p)} · G&nbsp;${f0(n.c)} · L&nbsp;${f0(n.l)}&nbsp;g${m.rid&&(m.src==='fresh'||m.k!=='l')?' · '+RB[m.rid].min+'&nbsp;min':''}</div>${mealNote(i,m)}</div></button><button class="ck ${on?'on':''}" data-a="eat" data-d="${i}" data-k="${key}" aria-label="Mangé : ${esc(mealName(m))}" aria-pressed="${on}">${ICK}</button></div>`;
 }
 const shDesc=x=>x.items.map(it=>short(it.n)+(it.k==='eau'?'':' '+Math.round(it.g)+(it.k&&ING[it.k][8]==='ml'?' ml':' g'))).join(' + ');
 function wheyRow(i){
   const on=!!PLAN.eaten[i+'w'],L=shList(i),n=shNut(i),nb=L.reduce((a,y)=>a+y.q,0);
-  return`<div class="meal"><button class="open" data-a="shPick" data-d="${i}"><span class="ico" style="background:${SCOL.w}">${ART.w}</span><div class="grow"><div class="lb">${nb>1?nb+' shakers':'Shaker'}</div><div class="t">${L.length?esc(L.map(y=>y.x.n+(y.q>1?' ×'+y.q:'')).join(' + ')):'Pas de shaker'}</div><div class="s num">${L.length?f0(n.k)+' kcal · P '+f0(n.p)+' · G '+f0(n.c)+' · L '+f0(n.l)+' g':'Touche pour en ajouter'}</div>${L.length===1?`<div class="s" style="white-space:normal">${esc(shDesc(L[0].x))}</div>`:''}</div></button><button class="ck ${on?'on':''}" data-a="eat" data-d="${i}" data-k="w" aria-label="Shaker bu" aria-pressed="${on}">${ICK}</button></div>`;
+  return`<div class="meal"><button class="open" data-a="shPick" data-d="${i}"><span class="ico" style="background:${SCOL.w}">${ART.w}</span><div class="grow"><div class="lb">${nb>1?nb+' shakers':'Shaker'}</div><div class="t">${L.length?esc(L.map(y=>y.x.n+(y.q>1?' ×'+y.q:'')).join(' + ')):'Pas de shaker'}</div><div class="s num">${L.length?f0(n.k)+'&nbsp;kcal · P&nbsp;'+f0(n.p)+' · G&nbsp;'+f0(n.c)+' · L&nbsp;'+f0(n.l)+'&nbsp;g':'Touche pour en ajouter'}</div>${L.length===1?`<div class="s" style="white-space:normal">${esc(shDesc(L[0].x))}</div>`:''}</div></button><button class="ck ${on?'on':''}" data-a="eat" data-d="${i}" data-k="w" aria-label="Shaker bu" aria-pressed="${on}">${ICK}</button></div>`;
 }
 function batchCard(i,label){
   if(!P.batch.includes(i)||!PLAN.bRid[i])return'';
@@ -770,10 +899,10 @@ function rToday(){
     return`<div class="card hero"><span class="k">Ta semaine commence lundi</span>${PLAN.days.every(dy=>dy.m.every(isEmpty))?`<h2>À toi de jouer !</h2><p>Ajoute les plats que tu veux, jour par jour. Tes courses se font toutes seules.</p>`:`<h2>Ton menu est prêt !</h2><p>Fais tes courses${bc?' et ton batch de ce dimanche':''}, tout est calculé.</p>`}<button class="btn pri sm" style="margin-top:14px;position:relative" data-a="tab" data-t="shop">Voir les courses</button>${scene()}</div>${bc}<div class="sec">Demain, lundi</div>${dayHtml(0,true)}`}
   if(ti<0)return`<div class="card hero"><span class="k">Nouvelle semaine</span><h2>On remet ça ?</h2><p>Ta semaine de menus est finie. Je t'en prépare une nouvelle.</p><button class="btn pri sm" style="margin-top:14px;position:relative" data-a="next">Créer la semaine</button>${scene()}</div>`;
   const e=dayTot(PLAN.days[ti],true,ti),rest=Math.max(0,T.kcal-e.k);
-  const hr=new Date().getHours(),hello=hr<11?'Bon matin !':hr<15?'Bon appétit !':hr<18?'Petit creux ?':'Bonne soirée !';
+  const hr=new Date().getHours(),hello=hr<11?'Bon matin\u00a0!':hr<15?'Bon appétit\u00a0!':hr<18?'Petit creux\u00a0?':'Bonne soirée\u00a0!';
   const low=bilanStats('eaten').filter(g=>g.st==='bad'&&g.mode==='min').slice(0,3);
   return`<div class="card hero"><span class="k">${DAYS[ti]}</span><h2>${hello}</h2><p>${e.k?`Encore ${f0(rest)} kcal et ${f0(Math.max(0,T.p-e.p))} g de protéines pour aujourd'hui.`:'Coche tes repas au fur et à mesure, ou note ce que tu as vraiment mangé.'}</p>${scene()}</div>
-${macroBars(e,T,"Aujourd'hui, déjà mangé",ti,'eaten')}</div>
+${macroBars(e,T,"Aujourd'hui, déjà mangé",ti,'eaten')}
 ${dayHtml(ti)}
 ${low.length&&ti>=2?`<button class="card" data-a="tab" data-t="bilan" style="width:100%;text-align:left;margin-top:18px;background:#d4f5e6"><div class="fr" style="font-size:18px;font-weight:600">Cette semaine, il te manque</div><div style="margin-top:4px">${low.map(g=>`<span class="tag tom">${g.n}</span>`).join('')}</div><div style="font-size:14px;font-weight:800;margin-top:8px">Voir le bilan →</div></button>`:''}`;
 }
@@ -782,6 +911,8 @@ function rWeek(){
   return`<div class="week">${DAYS.map((d,j)=>`<button class="wd ${j===i?'on':''} ${j===ti?'today':''}" data-a="day" data-i="${j}" aria-label="${d}"><div class="d">${d.slice(0,3)}</div><div class="n">${dayDate(j).getDate()}</div>${P.batch.includes(j)?'<div class="b">Batch</div>':''}</button>`).join('')}</div>
 <div class="sec" style="text-transform:capitalize">${dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</div>
 ${macroBars(tot,T,'Prévu ce jour-là',i,'plan')}
+${dayHtml(i)}
+<div class="duo" style="margin-top:18px">${PLAN.days.some(dy=>dy.m.some(isEmpty))?'<button class="btn sun" data-a="fillAll">Remplir les repas vides</button>':'<button class="btn" data-a="regen">Refaire la semaine</button>'}<button class="btn" data-a="wipe">Vider la semaine</button></div>
 <button class="btn lil wide" style="margin-top:12px" data-a="weekChef">Dire au Chef les plats que je veux cette semaine</button>
 <button class="btn pri wide" style="margin-top:12px" data-a="next">Semaine suivante</button>`;
 }
@@ -824,6 +955,7 @@ ${noData?`<div class="card" style="background:#fff1c2"><div class="fr" style="fo
 ${noData?'':`<div class="card" style="padding:6px 16px">${stats.map(s=>`<div class="grp"><div class="hd"><span>${s.n}</span><span class="st" style="background:${STC[s.st][1]}">${lbl(s)}</span></div><div class="bar"><i style="width:${Math.min(100,s.r*(s.mode==='max'?66.7:100)).toFixed(0)}%;background:${STC[s.st][0]}"></i></div><div class="row" style="justify-content:space-between;align-items:flex-start;margin-top:5px"><span class="tip">${s.st==='ok'?'':esc(s.tip)}</span><b class="num" style="font-size:13px">${val(s)}</b></div></div>`).join('')}</div>`}
 <div class="sec">Calories par jour <small>pointillé = ton objectif</small></div>
 <div class="card"><div class="cols"><div class="goalln" style="bottom:${(22+T.kcal/mx*H).toFixed(0)}px"></div>${kcals.map((k,i)=>{const r=k/T.kcal;return`<div class="c"><i style="height:${Math.max(3,k/mx*H).toFixed(0)}px;background:${!k?'#f3ebf2':r>1.1?'#ffb020':r<.85?'#ffdcd3':'#2fc58a'}"></i><span>${DAYS[i].slice(0,2)}</span></div>`}).join('')}</div></div>
+<button class="card" data-a="nutHub" data-d="${Math.max(0,ti)}" data-m="plan" style="width:100%;text-align:left;margin-top:18px;background:#e8e1ff"><div class="fr" style="font-size:18px;font-weight:600">Où trouver chaque nutriment ?</div><div style="font-weight:700;margin-top:4px">Protéines, fibres, fer, magnésium, vitamines, oméga 3… les meilleurs aliments pour chacun.</div><div style="font-size:14px;font-weight:800;margin-top:8px">Voir le guide →</div></button>
 ${low.length&&!noData?`<button class="btn lil wide" data-a="askChef" data-q="Mon bilan de la semaine : ${esc(low.map(s=>s.n+' '+lbl(s).toLowerCase()).join(', '))}. Donne-moi 3 idées simples pour rééquilibrer les prochains jours.">Demander au Chef comment rééquilibrer</button>`:''}`;
 }
 
@@ -963,10 +1095,10 @@ ${favs.length?`<div class="sub2">Tes habitudes</div><div class="chips">${favs.ma
 <div class="acts"><button class="btn sun" data-a="compose" data-d="${i}" data-k="${key}" data-edit="1">Modifier</button>${m.k==='x'?`<button class="btn" data-a="delX" data-d="${i}" data-k="${key}">Supprimer</button>`:`<div class="duo"><button class="btn" data-a="swap" data-d="${i}" data-k="${key}">Une idée de l'appli</button><button class="btn" data-a="clearMeal" data-d="${i}" data-k="${key}">Retirer ce repas</button></div>`}</div>`);
     return;
   }
-  const r=RB[m.rid];let f=m.f,lbl='Ta portion';
-  if(m.k==='d'){const nx=PLAN.days[(i+1)%7].m[1];if(nx.src==='restes'&&nx.rid===m.rid){f+=nx.f;lbl='À cuisiner : ce soir + demain midi'}}
+  const r=RB[m.rid];let lbl='Ta portion',q=x=>qty(m,x);
+  if(m.k==='d'){const nx=PLAN.days[(i+1)%7].m[1];if(nx.src==='restes'&&nx.rid===m.rid){q=x=>qty(m,x)+qty(nx,x);lbl='À cuisiner : ce soir + demain midi'}}
   sheet(head(esc(r.n),`${SLOT[m.k]} · ${DAYS[i]}${m.src==='fresh'||m.k!=='l'?' · '+r.min+' min':''}`)+mealNote(i,m)+macHtml(n)+
-  `<div class="sub2" style="margin-top:4px">${lbl}</div><div class="card" style="padding:4px 16px">${Object.keys(r.i).map(x=>`<div class="ing"><span>${esc(ING[x][0])}</span><b>${esc(fmtG(x,r.i[x]*f))}</b></div>`).join('')}</div>
+  `<div class="sub2" style="margin-top:4px">${lbl}</div><div class="card" style="padding:4px 16px">${Object.keys(r.i).map(x=>`<div class="ing"><span>${esc(ING[x][0])}</span><b>${esc(fmtG(x,q(x)))}</b></div>`).join('')}</div>
 ${m.k==='l'&&m.src==='restes'?"<p style=\"font-weight:700;font-size:14.5px\">Ta boîte vient du dîner d'hier soir : tu n'as plus qu'à réchauffer.</p>":m.k==='l'&&m.src==='batch'?`<p style="font-weight:700;font-size:14.5px">Cuisiné pendant ton batch du ${DAYS[m.from].toLowerCase()} : sors ta boîte du frigo.</p>`:''}
 <div class="sub2" style="margin-top:4px">Recette</div><ol style="margin:0;padding-left:22px;font-weight:600">${r.s.map(x=>`<li style="margin:5px 0">${esc(x)}</li>`).join('')}</ol>
 <p class="mute" style="font-size:13px;font-weight:700">Pâtes, riz, quinoa, semoule et lentilles pesés crus.</p>
@@ -974,10 +1106,10 @@ ${m.k==='d'&&!(PLAN.days[(i+1)%7].m[1].src==='restes'&&PLAN.days[(i+1)%7].m[1].r
 <div class="acts"><button class="btn pri" data-a="swap" data-d="${i}" data-k="${key}">Une autre idée</button><div class="duo"><button class="btn" data-a="picker" data-d="${i}" data-k="${key}">Choisir une recette</button><button class="btn sun" data-a="compose" data-d="${i}" data-k="${key}">J'ai mangé autre chose</button></div><button class="btn" data-a="clearMeal" data-d="${i}" data-k="${key}">Retirer ce repas</button></div>`);
 }
 function batchSheet(i){
-  const r=RB[PLAN.bRid[i]],days=[];let f=0;
-  PLAN.days.forEach((dy,j)=>{const l=dy.m[1];if(l.src==='batch'&&l.from===i&&l.rid===PLAN.bRid[i]){f+=l.f;days.push(DAYS[j])}});
+  const r=RB[PLAN.bRid[i]],days=[],ls=[];
+  PLAN.days.forEach((dy,j)=>{const l=dy.m[1];if(l.src==='batch'&&l.from===i&&l.rid===PLAN.bRid[i]){ls.push(l);days.push(DAYS[j])}});const q=x=>ls.reduce((a,l)=>a+qty(l,x),0);
   sheet(head('Batch du '+DAYS[i].toLowerCase(),esc(r.n))+`<p style="font-weight:700;margin:4px 0 12px">Cuisine tout en une fois et répartis en ${days.length} boîtes : ${days.join(', ')} midi. 3 jours au frigo maximum.</p>
-<div class="card" style="padding:4px 16px">${Object.keys(r.i).map(x=>`<div class="ing"><span>${esc(ING[x][0])}</span><b>${esc(fmtG(x,r.i[x]*f))}</b></div>`).join('')}</div>
+<div class="card" style="padding:4px 16px">${Object.keys(r.i).map(x=>`<div class="ing"><span>${esc(ING[x][0])}</span><b>${esc(fmtG(x,q(x)))}</b></div>`).join('')}</div>
 <div class="sub2" style="margin-top:4px">Recette</div><ol style="margin:0;padding-left:22px;font-weight:600">${r.s.map(x=>`<li style="margin:5px 0">${esc(x)}</li>`).join('')}</ol>
 <button class="btn pri wide" style="margin-top:14px" data-a="swapBatch" data-d="${i}">Changer la recette du batch</button>`);
 }
@@ -1341,6 +1473,7 @@ document.addEventListener('click',e=>{
   else if(a==='favAlways'){const f=P.fav[+b.dataset.i];f.always=!f.always;if(f.always){applyFav(f,Math.max(0,todayIdx()));PLAN.days.forEach(x=>balance(x))}save();render();toast(f.always?'Ajouté chaque jour à ton menu':'Plus automatique')}
   else if(a==='opt'){const f=b.dataset.f;P[f]=OPT[f][+b.dataset.i][0];document.querySelectorAll('#g_'+f).forEach(g=>g.outerHTML=duo(f));refreshGoal();save()}
   else if(a==='multi'){const f=b.dataset.f,v=MULTI[f][+b.dataset.i][0],ix=P[f].indexOf(v);if(ix<0)P[f].push(v);else P[f].splice(ix,1);document.querySelectorAll('#g_'+f).forEach(g=>g.outerHTML=chips(f));save()}
+  else if(a==='nutHub')nutHub(d,b.dataset.m);
   else if(a==='macDet')(b.dataset.m==='top'?guideSheet(d,k,b.dataset.o):macroSheet(d,b.dataset.m,k));
   else if(a==='goSupp'){closeSheet();ui.tab='me';render();const el=document.getElementById('secSupp');if(el)el.scrollIntoView({block:'start'})}
   else if(a==='supAdd'){const el=b.closest('#g_supc').querySelector('input'),v=el?el.value.trim():'';if(!v)return;if(!P.supc)P.supc=[];P.supc.push({id:uid(),t:v.slice(0,60)});save();document.querySelectorAll('#g_supc').forEach(g=>g.outerHTML=supcBox());const ni=$('#supIn');if(ni)ni.focus()}
